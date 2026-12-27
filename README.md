@@ -1,6 +1,6 @@
 # Overcrowding in the real hyperbolic Berezin process and the capacity of a real set in the Lie ball
 
-Zhouding Liu · 27 December 2026 · AI-assisted preprint, without independent peer review.
+Zhouding Liu · 27 December 2026 · Preprint, without independent peer review.
 
 [Manuscript](Crowding.pdf) · [LaTeX](Crowding.tex) · [Search metadata](result.json) · [Finite checks](check.py)
 

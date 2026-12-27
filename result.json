@@ -1,7 +1,7 @@
 {
   "repo": "Hyperbolic-Berezin-Overcrowding-Capacity",
   "title": "Overcrowding in the real hyperbolic Berezin process and the capacity of a real set in the Lie ball",
-  "description": "Benjamini–Krauz–Paquette Question 5.17. Sharp overcrowding exponent 1+1/d, parameter comparison, Lie ball capacity constant and the maximal fixed-window count for real hyperbolic Berezin processes. AI-assisted preprint.",
+  "description": "Benjamini–Krauz–Paquette Question 5.17. Sharp overcrowding exponent 1+1/d, parameter comparison, Lie ball capacity constant and the maximal fixed-window count for real hyperbolic Berezin processes. Preprint.",
   "question": "Benjamini, Krauz and Paquette, Question 5.17. How fast does the overcrowding probability decay in a fixed compact set?",
   "result": "The negative logarithm of the upper count tail has order n^(1+1/d) on any fixed compact set of positive volume. Changing the Berezin parameter costs at most O(n log n). With the Bernstein–Markov property the exact leading constant is 4π d/(d+1) times (d!/Cap(E,D))^(1/d). The maximum over centers in a radius R ball has an almost sure equivalent.",
   "keywords": [
@@ -36,7 +36,7 @@
   "author": "Zhouding Liu",
   "date": "2026-12-27",
   "version": "1.0.0",
-  "status": "AI-assisted preprint. No independent peer review. No priority certification.",
+  "status": "Preprint. No independent peer review. No priority certification.",
   "manuscript": "Crowding.pdf",
   "source": "Crowding.tex",
   "checks": "check.py"
