@@ -1,0 +1,278 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.02in,includeheadfoot,headheight=12pt,headsep=7pt,footskip=15pt]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{microtype}
+\microtypesetup{protrusion=false}
+\setlength{\footskip}{11pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\de}{\mathrm d}
+\newcommand{\lo}{\underline{\gamma}}
+\newcommand{\hi}{\overline{\gamma}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\author{Zhouding Liu}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Zhouding Liu}}
+\newcommand{\dd}{\,d}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\capc}{\operatorname{Cap}}
+\title[Overcrowding and the Lie ball]{Overcrowding in the real hyperbolic Berezin process and the capacity of a real set in the Lie ball}
+\subjclass[2020]{Primary 60G55, 32U20. Secondary 41A46, 47B06}
+\keywords{determinantal process, overcrowding, Berezin kernel, Lie ball, Kolmogorov widths, relative capacity}
+\hypersetup{pdftitle={Overcrowding in the real hyperbolic Berezin process and the capacity of a real set in the Lie ball},
+pdfkeywords={Benjamini Krauz Paquette 5.17, Berezin kernel, Kolmogorov widths, Lie ball, determinantal overcrowding}}
+\begin{document}
+\begin{abstract}
+The logarithmic cost of placing at least $n$ points of a real hyperbolic Berezin process in
+a fixed compact set of positive volume has order $n^{1+1/d}$ in dimension $d$.
+Changing the parameter changes this cost by at most $O(n\log n)$. For windows with the
+Bernstein--Markov property we identify the leading constant by the relative capacity of the
+window in the complex Lie ball. This includes all closed hyperbolic balls.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Use the Poincar\'e unit ball $B\subset\R^d$, $d\ge2$. The process $\Delta_{s,d}$ of
+Benjamini, Krauz and Paquette \cite[Definition 5.4]{BKP} has kernel proportional to
+\[
+ (1-|x|^2)^a(1-|y|^2)^a G_a(x,y),\qquad
+ G_a(x,y)=(1-2x\cdot y+|x|^2|y|^2)^{-a},\qquad a=(d-1)(1+s)/2,
+\]
+relative to invariant volume, normalized to operator norm one. Here $s>0$. For compact
+$E\subset B$ write $I_s(n)=-\log\PP\{\#(\Delta_{s,d}\cap E)\ge n\}$.
+Let $\D$ be the Lie ball in $\CC^d$,
+\[
+ \D=\{z:L(z)<1\},\qquad
+ L(z)=\big(|z|^2+\sqrt{|z|^4-|z\cdot z|^2}\big)^{1/2},
+\]
+where the dot product is bilinear. Use the relative Monge--Amp\`ere capacity of
+Bandtlow and Nivoche \cite{BN}, with $dd^c=2i\partial\bar\partial$.
+We say that $E$ has the Bernstein--Markov property if
+\begin{equation}\label{BM}
+ \|P\|_{C(E)}\le \exp(o(m))\|P\|_{L^2(E,dx)}
+ \quad\text{uniformly for complex polynomials of degree at most }m .
+\end{equation}
+
+\begin{theorem}\label{main}
+For every compact $E$ of positive volume and fixed $s,t>0$,
+\[
+ I_s(n)\asymp n^{1+1/d},\qquad
+ |I_s(n)-I_t(n)|=O(n\log(n+1)).
+\]
+If \eqref{BM} holds, then
+\[
+ \lim_{n\to\infty} \frac{I_s(n)}{n^{1+1/d}}
+   =\frac{4\pi d}{d+1}\left(\frac{d!}{\capc(E,\D)}\right)^{1/d}.
+\]
+\end{theorem}
+
+Thus every $0<\alpha<1/d$ works in \cite[Question 5.17]{BKP}, and none larger or equal
+works on a positive-volume compact set. A null set contains no points almost surely by the
+intensity formula. Every compact convex body in $B$ satisfies \eqref{BM}. Indeed from a
+maximizer of $|P|$ join line segments to a fixed interior ball. The one-variable Markov
+inequality keeps $|P|$ above half its maximum up to a fixed multiple of $m^{-2}$ along
+each segment in the unit parametrization. The resulting small ball has volume at least
+$c m^{-2d}$. Hyperbolic balls in these coordinates are Euclidean balls.
+
+\section{Harmonic components of the kernel}
+Choose real spherical harmonics $Y_{lk}$ of degree $l$, orthonormal for probability surface
+measure, and extend them as homogeneous harmonic polynomials. Put
+$P_{ljk}(z)=(z\cdot z)^jY_{lk}(z)$, $j\ge0$, of degree $m=l+2j$.
+The harmonic decomposition of polynomials gives a basis at each degree. The kernel on real
+points has the expansion
+\begin{equation}\label{kernel}
+ G_a(x,y)=\sum_{l,j,k}b_{lj}(a)P_{ljk}(x)P_{ljk}(y),\qquad
+ b_{lj}(a)=\frac{(a)_{l+j}}{(d/2)_{l+j}}\frac{(a+1-d/2)_j}{j!}.
+\end{equation}
+Here $(u)_j$ denotes the rising factorial. For example, apply Euler's transformation to the
+hypergeometric function in \cite[(29), Lemma 5.10]{BKP}. After dividing out the two weights
+the coefficient of the degree-$l$ zonal harmonic, at $v=|x||y|$, becomes
+\[
+ \frac{(a)_l}{(d/2)_l}\,v^l\,
+ {}_2F_1(a+l,a+1-d/2;l+d/2;v^2),
+\]
+giving \eqref{kernel}. Since $a>(d-1)/2$, the coefficients are positive. Gamma ratios give
+$C^{-1}(1+m)^{-A}\le b_{lj}(a)\le C(1+m)^A$ for constants depending on $a,d$.
+The addition formula gives $\sum_k |Y_{lk}(\omega)|^2=\dim\mathcal H_l$ on the sphere,
+where $\mathcal H_l$ is the harmonic space. In particular these sums grow at most polynomially.
+All series converge uniformly on compact real subballs.
+
+Let $T_a$ send the unit coordinate vectors of $\ell^2$ to $\sqrt{b_{lj}(a)}P_{ljk}|_E$
+in $L^2(E,dx)$, and let $T_a^{(m)}$ retain degrees through $m$. Denote the $n$th
+singular value by $s_n$. The eigenvalues $\lambda_n(s)$ of the compressed process kernel in
+decreasing order satisfy
+\begin{equation}\label{eigs}
+                  \lambda_n(s)\asymp s_n(T_a)^2 .
+\end{equation}
+Indeed passing to $dx$ multiplies $T_a$ on the output by a positive weight bounded above and
+away from zero on $E$, and the resulting operator times its adjoint is the compression.
+For some $c>0$, the estimates above give
+\begin{equation}\label{tail}
+ \|T_a-T_a^{(m)}\|_{\ell^2\to C(E)}\le C e^{-cm}.
+\end{equation}
+
+\begin{lemma}\label{rough}
+If $|E|>0$, then $c_1 n^{1/d}\le-\log s_n(T_a)\le C_1 n^{1/d}$ for large $n$.
+For any two admissible $a,a'$ the logarithms of their $n$th singular values differ by
+$O(\log(n+1))$.
+\end{lemma}
+\begin{proof}
+There are $\binom{m+d}{d}$ coordinates through degree $m$, so \eqref{tail} gives the upper
+bound on singular values. Conversely for a polynomial $P$ of degree at most $m$ we have
+\[
+ \sup_{x\in[-1,1]^d}|P(x)|\le C_E^{m+1}\|P\|_{L^2(E)}.
+\]
+To see this, on at least half of $E$ the bound with constant $(2/|E|)^{1/2}$ holds.
+For any subset of the cube of fixed positive measure, the one-variable Remez inequality
+applies on the last-coordinate fibers of length above a fixed threshold. Such fibers occur
+over a set of base points of measure bounded below by Fubini. Extend first on those fibers
+and then induct on dimension for every value of the last coordinate. The real inequality
+applies to complex polynomials by taking rotated real parts.
+
+Write $P=\sum_{r=0}^m P_r$ in homogeneous parts. The monomial coefficients of
+$u\mapsto P(u\omega)$ on $[-1,1]$ are bounded by $C^{m+1}$ times its supremum, by the
+Chebyshev expansion and its three-term recurrence. Thus the spherical $L^2$ norms of $P_r$
+are bounded by $C_E'{}^{m+1}\|P\|_{L^2(E)}$. At fixed $r$ the basis elements in
+\eqref{kernel} restrict to orthonormal harmonics on the sphere. The coefficient vector of
+$P$ in the weighted basis has norm at most $C_E''{}^{m+1}\|P\|_{L^2(E)}$ by the polynomial
+bounds on $b_{lj}$. The min--max principle gives the other bound.
+
+Now choose $m=\lceil M n^{1/d}\rceil$ with $M$ large enough that the two tails in
+\eqref{tail} in $L^2(E)$ are smaller than half the respective lower bounds for $s_n$.
+The truncated maps differ by diagonal rescaling on the input with norm and inverse norm
+at most polynomial in $m$. The singular value inequalities give the logarithmic comparison.
+\end{proof}
+
+\section{The exact constant}
+The Lie ball is strictly hyperconvex. In fact $L(z)$ is the sum of the two singular values
+of the real matrix with columns $\Re z,\Im z$, hence a complex norm, and $L-1$ is a
+continuous plurisubharmonic exhaustion in the larger ball $L<2$. A positive-volume real set
+is non-pluripolar. This follows by slicing a hypothetical plurisubharmonic function equal to
+$-\infty$ there in successive complex coordinate lines in a small polydisc. On a positive
+measure family of slices a positive-length real set forces identical $-\infty$ by the
+one-variable polar set criterion. Induction and then connectedness give the claim.
+
+Let $J:H^\infty(\D)\to C(E)$ be restriction and let $d_n$ be its Kolmogorov number, using
+subspaces of dimension $<n$. Since real-coordinate polynomials are dense in $C(E)$ by
+Stone--Weierstrass, the target agrees with the closure of holomorphic restrictions.
+By \cite[Theorem 1.1]{BN},
+\begin{equation}\label{width}
+ -\log d_n\sim \gamma n^{1/d},\qquad
+ \gamma=2\pi(d!/\capc(E,\D))^{1/d}.
+\end{equation}
+We compare $d_n$ with $s_n(T_a)$ at the same index.
+
+For a homogeneous polynomial $P_r$ of degree $r$,
+\[
+ \|P_r\|_{H^\infty(\D)}=\sup_{\omega\in S^{d-1}}|P_r(\omega)|.
+\]
+Indeed after a phase rotation a point is $u e_1+i v e_2$ in real orthonormal directions with
+$u,v\ge0$, $u+v=L(z)$. Apply the bidisc maximum principle to
+$P_r((\xi+\eta)e_1/2+i(\xi-\eta)e_2/2)$ at $\xi=u+v,\eta=u-v$.
+On the distinguished boundary the argument is a phase times a real unit vector.
+The reverse inequality follows by radial approximation.
+Consequently the degree-$m$ truncation map from input coefficients to polynomials in
+$H^\infty(\D)$ has norm at most $C(1+m)^A$, increasing $A$ if needed, by the addition
+formula. Conversely a bounded holomorphic function of norm one has each homogeneous Taylor
+part bounded by one on the real sphere by the one-variable Cauchy estimate on each radius.
+Its polynomial through degree $m$ therefore has coefficient norm at most $C(1+m)^A$ in
+our weighted basis. Its remainder on $E$ is $O(e^{-cm})$ since $\max_E |x|<1$.
+
+Composing the first map with $J$ and the inclusion into $L^2(E)$ gives
+\[
+ s_n(T_a)\le C(1+m)^A d_n+C e^{-cm},
+\]
+since Kolmogorov numbers into Hilbert space for a Hilbert domain equal singular values.
+For the reverse direction approximate the Taylor polynomial in $L^2(E)$ by the first
+$n-1$ left singular vectors of $T_a^{(m)}$. These vectors are polynomials of degree at most
+$m$ for nonzero singular values. The error is at most $C(1+m)^A s_n(T_a)$ in that norm.
+Under \eqref{BM} we conclude
+\[
+ d_n\le e^{o(m)}C(1+m)^A s_n(T_a)+Ce^{-cm}.
+\]
+With $m=\lceil M n^{1/d}\rceil$ and $M$ sufficiently large as in Lemma~\ref{rough}
+and \eqref{width}, we obtain $-\log\lambda_n(s)\sim 2\gamma n^{1/d}$ by \eqref{eigs}.
+
+\section{From eigenvalues to probabilities}
+By the Bernoulli representation \cite{HKPV}, the count is a sum of independent indicators
+of means $\lambda_j=\lambda_j(s)$. Requiring the first $n$ successes gives a lower probability
+bound $\prod_{j\le n}\lambda_j$. Using the generating function at $1/\lambda_n$ gives
+\[
+ \PP\{\#(\Delta_{s,d}\cap E)\ge n\}
+ \le \lambda_n^n\prod_{j\ge1}(1+\lambda_j/\lambda_n)
+ \le 2^n\left(\prod_{j\le n}\lambda_j\right)
+               \prod_{j>n}(1+\lambda_j/\lambda_n).
+\]
+Up to $j=Mn$ each remaining factor is at most two. For sufficiently large fixed $M$
+the sum of the ratios beyond $Mn$ is bounded by $\sum_j C e^{-c j^{1/d}}$ by
+Lemma~\ref{rough} and \eqref{eigs}. Hence
+$I_s(n)=\sum_{j\le n}(-\log\lambda_j(s))+O(n)$.
+The rough estimates and the comparison in Lemma~\ref{rough} prove the first two assertions
+of Theorem~\ref{main}. Summing the exact equivalent under \eqref{BM} proves the last one.
+\section{The most crowded translate of a ball}
+Fix a hyperbolic radius $r>0$. Let $C_r$ denote the constant in Theorem~\ref{main} for
+a closed ball of radius $r$ centered at zero. For an observation radius $R$ write
+\[
+ M_R=\sup_{x\in\overline B_H(0,R)}
+      \#\big(\Delta_{s,d}\cap\overline B_H(x,r)\big).
+\]
+The supremum is measurable. Conditional on the finite configuration in the enlarged ball,
+the event that a given subset fits in one window is a compact minimization of maximum distance.
+
+\begin{corollary}
+Almost surely for each fixed $s>0$,
+\[
+ \lim_{R\to\infty}\frac{M_R}{R^{d/(d+1)}}
+       =\left(\frac{d-1}{C_r}\right)^{d/(d+1)} .
+\]
+\end{corollary}
+\begin{proof}
+Put $h=d-1$ and $p=1+1/d$. For $u>(h/C_r)^{1/p}$ choose a small $\eta>0$ such that
+$u^p C_{r+\eta}>h$. This is possible by continuity from above of relative capacity on decreasing
+compact sets \cite{BT}. Cover the observation ball by an $\eta$-net of at most $C_\eta e^{hR}$
+points, using disjoint balls of radius $\eta/2$ and hyperbolic volume growth.
+Each observed window is contained in a net window of radius $r+\eta$. Invariance and
+Theorem~\ref{main} bound the probability of $M_R\ge uR^{1/p}$ by
+$C_\eta\exp((h-u^p C_{r+\eta}+o(1))R)$.
+
+For $0<u<(h/C_r)^{1/p}$ pack at least $c_r e^{hR}$ disjoint windows using a maximal
+$(2r+1)$-separated set of centers. The expected number with at least $uR^{1/p}$ points
+is bounded below by $c_r\exp((h-u^p C_r+o(1))R)$. Its variance is at most its mean by
+negative association of determinantal counts on disjoint sets \cite[Proposition 5.15]{BKP}.
+The probability of no such window is consequently exponentially small. Use Borel--Cantelli at
+integer radii for countably many $u$ tending to the threshold, then monotonicity.
+\end{proof}
+
+\medskip
+\noindent\textit{Research note.} This AI-assisted preprint has not undergone independent peer review.
+\begin{thebibliography}{9}
+\bibitem{BKP} I. Benjamini, Y. Krauz and E. Paquette,
+\emph{Anchored expansion of Delaunay complexes in real hyperbolic space and stationary point processes},
+Probab. Theory Related Fields \textbf{181} (2021), 197--209.
+\href{https://doi.org/10.1007/s00440-021-01076-y}{doi:10.1007/s00440-021-01076-y}.
+Question numbers refer to the longer \href{https://arxiv.org/abs/2008.01063}{arXiv:2008.01063}.
+\bibitem{HKPV} J. B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag, \emph{Zeros of Gaussian Analytic Functions
+and Determinantal Point Processes}, University Lecture Series 51, Amer. Math. Soc., 2009.
+\bibitem{BN} O. F. Bandtlow and S. Nivoche, \emph{New solution of a problem of Kolmogorov on width
+asymptotics in holomorphic function spaces}, J. Eur. Math. Soc. \textbf{24} (2022), 2493--2532.
+\href{https://doi.org/10.4171/JEMS/1148}{doi:10.4171/JEMS/1148}.
+\bibitem{BT} E. Bedford and B. A. Taylor, \emph{A new capacity for plurisubharmonic functions},
+Acta Math. \textbf{149} (1982), 1--40.
+\end{thebibliography}
+\end{document}

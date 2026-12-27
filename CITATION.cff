@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: Please cite the manuscript and its version. This is an AI-assisted research preprint,
+  without independent peer review.
+title: Overcrowding in the real hyperbolic Berezin process and the capacity of a real set in
+  the Lie ball
+type: generic
+authors:
+- family-names: Liu
+  given-names: Zhouding
+version: 1.0.0
+date-released: '2026-12-27'
+repository-code: https://github.com/ffxrqyzby954-create/Hyperbolic-Berezin-Overcrowding-Capacity
+keywords:
+- Benjamini Krauz Paquette Question 5.17
+- overcrowding
+- Berezin point process
+- hyperbolic space
+- Lie ball
+- Kolmogorov widths
+- capacity
+- Bernstein Markov property
+- Bandtlow Nivoche
+abstract: The negative logarithm of the upper count tail has order n^(1+1/d) on any fixed compact
+  set of positive volume. Changing the Berezin parameter costs at most O(n log n). With the
+  Bernstein–Markov property the exact leading constant is 4π d/(d+1) times (d!/Cap(E,D))^(1/d).
+  The maximum over centers in a radius R ball has an almost sure equivalent.
